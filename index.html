@@ -1,32 +1,11 @@
 <!DOCTYPE html>
-<!--
-  Kula Revise lesson engine, sunset clause skin.
-
-  Mechanics never change per series. Copy this file, repaint the variables in
-  :root and body.alt, and leave everything else alone.
-
-  Step types, all driven from the content JSON:
-    story      animated hook: marker, place, lines that fade up one at a time
-    narrative  a card of prose, which may carry a carousel, diagram, figure,
-               bullet list, stat strip, memory box or key terms
-    source     a card plus an explainer or document panel with an expander
-    question   multiple choice, or mode "order", or mode "sort"
-    summary    the running summary on a screen of its own
-    essay      the assembled skeleton, final lesson only
-
-  Question text, options and explanations may use {opt0}, {opt1} and so on.
-  The renderer swaps each for the letter that option carries after the shuffle,
-  so nothing ever refers to an option by position.
-
-  Tokens replaced at build time: LESSON_TITLE, TOPIC, EYEBROW, SUBTITLE, INTRO,
-  START_FOOTER, RESULTS_EYEBROW, CLOSE_LABEL, CLOSE_BODY, RESULTS_FOOTER, SKIP_TO.
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build the Skeleton | The coming of democracy | Kula Revise</title>
+<title>The Coming of Democracy · Build the Skeleton</title>
 <style>
+
   /* ================= PALETTE AND TYPE ================= */
   :root {
       /* Sunset clause: dark. Ink blue ground, two accents. */
@@ -338,694 +317,244 @@
     @media print { .mode-toggle { display: none; } }
   
 #kula-mode-toggle, .mode-toggle { min-height: 44px !important; padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; box-sizing: border-box !important; }
-#next-btn, #begin-btn, #kdone-btn, #kretake-btn { min-height: 44px !important; }</style>
+#next-btn, #begin-btn, #kdone-btn, #kretake-btn { min-height: 44px !important; }
+.container{max-width:720px;margin:0 auto;padding:1.2rem 1.1rem 3rem;}
+.cap-intro{font-size:1.02rem;line-height:1.7;margin-bottom:1.1rem;color:var(--ink);}
+.cap-prog{font-family:var(--sans);font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink);font-weight:700;opacity:0.7;margin-bottom:0.9rem;}
+.yourpoint{background:var(--white);border-left:4px solid var(--flame);padding:0.8rem 0.95rem;margin-bottom:1.1rem;font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--ink);}
+.yourpoint b{display:block;font-family:var(--sans);font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:0.3rem;opacity:0.85;}
+.evlist{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.2rem;}
+.evrow{display:flex;align-items:center;gap:0.85rem;padding:0.85rem 1rem;background:var(--paper);border:1px solid var(--hair);border-left:3px solid transparent;}
+.evrow .evtext{flex:1;font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--ink);}
+.evrow .evtext .off{display:block;font-family:var(--sans);font-size:0.78rem;color:var(--ink);opacity:0.72;margin-top:0.2rem;}
+.evtoggle{font-family:var(--sans);font-size:0.78rem;font-weight:700;border:1px solid var(--flame);color:var(--ink);background:transparent;padding:0.4rem 0.85rem;cursor:pointer;min-height:38px;white-space:nowrap;}
+.evrow.use{border-left-color:var(--flame);background:var(--tint);}
+.evrow.use .evtoggle{background:var(--flame);color:var(--on-flame);border-color:var(--flame);}
+.evrow.ok{border-left-color:var(--leaf);}
+.evrow.miss{border-left:3px dashed var(--leaf);}
+.evrow.wrong{border-left-color:var(--bad-border,#C25A54);background:var(--bad-bg,rgba(194,90,84,0.10));}
+.evtag{font-family:var(--sans);font-size:0.7rem;font-weight:700;letter-spacing:0.06em;}
+.evtag.y{color:var(--leaf);} .evtag.n{color:var(--ink);opacity:0.72;}
+.frame{background:var(--white);border-top:2px solid var(--ink);padding:1.2rem 1.3rem;margin-bottom:1.2rem;}
+.frame .fp{padding:0.7rem 0 0.95rem;border-bottom:1px dashed var(--rail);}
+.frame .fp:last-child{border-bottom:none;padding-bottom:0;}
+.frame .frole{font-family:var(--sans);font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:0.3rem;opacity:0.85;}
+.frame .fts{font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.5;margin-bottom:0.5rem;color:var(--ink);}
+.frame .flabel{font-family:var(--sans);font-size:0.66rem;font-weight:700;color:var(--ink);opacity:0.7;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.2rem;}
+.frame ul{margin:0.1rem 0 0.6rem;padding-left:1.15rem;}
+.frame li{font-family:var(--serif);margin-bottom:0.25rem;line-height:1.5;color:var(--ink);}
+.frame .flink{font-family:var(--serif);font-style:italic;color:var(--ink);opacity:0.78;}
+.writeup{font-family:var(--sans);background:var(--sheet);border-left:5px solid var(--leaf);padding:1.1rem 1.2rem;}
+.writeup b{color:var(--leaf);font-size:1.05rem;}
+.writeup .wsub{font-size:0.92rem;line-height:1.6;color:var(--ink);opacity:0.82;margin-top:0.4rem;}
+.cap-actions{display:flex;justify-content:flex-end;}
+</style>
 </head>
 <body>
-
+<button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false" data-native="dark"><svg viewBox="0 0 24 24" aria-hidden="true" id="mode-icon"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span id="mode-label">Light Mode</span></button>
+<div class="container"><div id="stage"></div></div>
 <script>
 try{ if(localStorage.getItem("kula-mode")==="alt"){ document.body.classList.add("alt"); } }catch(e){}
-</script>
-<button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false" data-native="dark">
-  <svg viewBox="0 0 24 24" aria-hidden="true" id="mode-icon"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-  <span id="mode-label">Light Mode</span>
-</button>
-<div class="container">
+var esc=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+var frame={}, idx=0;
 
-  <div class="top-bar hidden" id="top-bar">
-    <div class="top-meta"><span id="stage-name">The coming of democracy</span><span class="top-count" id="step-count">Step 1</span></div>
-    <div class="track"><div class="fill" id="fill"></div></div>
-  </div>
+var COVER={
+  eyebrow:"Kula Revise \u00b7 Grade 12 History \u00b7 The Coming of Democracy",
+  title:"Build the Skeleton",
+  lines:["Fifty marks. One hour. Three pages.","You will not write the essay here.","You build its skeleton: the line, the points, the evidence, the verdict.","Then you take the frame away and write it in your own words."]
+};
 
-  <div id="start-screen">
-    <div class="cover">
-      <div class="cover-eyebrow">Kula Revise &middot; Grade 12 History &middot; Coming of Democracy</div>
-      <h1 class="cover-title">Build the Skeleton</h1>
-      <svg class="flourish" viewBox="0 0 260 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line class="rule-ink" x1="0" y1="2" x2="130" y2="24" stroke-width="1.4"/>
-        <line class="rule-accent" x1="260" y1="2" x2="130" y2="24" stroke-width="1.4"/>
-        <circle class="dot" cx="130" cy="24" r="2.4"/>
-      </svg>
-      <div class="cover-line">One question at exam standard. Eight decisions. The skeleton of an answer, which you then write out yourself.</div>
-      <div class="cover-actions">
-        <button class="btn-primary btn-begin" id="begin-btn">Begin &rarr;</button>
-        <button class="btn-skip hidden" id="skip-btn"><span class="sk-t">Skip the opening if you have done this lesson before</span><span class="sk-a">&rarr;</span></button>
-      </div>
-    </div>
-    <div class="footer">About 25 minutes. Lesson 5 of 5</div>
-  </div>
+var STEPS=[
+  {type:'cover'},
+  {type:'pick', tag:'Introduction \u00b7 your line of argument', prog:'Line of argument',
+    h2:'Choose your line of argument',
+    intro:'The statement says the political will of the leaders brought democracy to South Africa. The command word is to what extent, so you must weigh it and land on a judgement, not a yes or no. Pick the sentence that argues.',
+    correct:0,
+    opts:[
+      "The leaders\u2019 will mattered a great deal, but on its own it was never enough: what produced democracy was that leaders kept choosing to return to the table after every breakdown and every killing.",
+      "There were many negotiations in South Africa between 1990 and 1994, and a lot of important people were involved in them.",
+      "Democracy came only because ordinary people forced it, and the leaders at the table made no real difference."
+    ],
+    expl:"<b>The first sentence weighs the claim and holds a line.</b> It agrees strongly but names the limit, which is exactly what to what extent wants from you. The second sentence only says talks happened: a marker sees narrative, not a case, and it caps you at middle marks. The third sentence is contradicted by your own evidence, since the leaders returning after each attack works against it.",
+    save:function(s){frame.arg=s.opts[0];}},
 
-  <div id="flow-screen" class="hidden">
-    <div class="card" id="flow-card"></div>
-    <div class="nav">
-      <button class="btn-secondary" id="back-btn">&larr; Back</button>
-      <button class="btn-primary" id="next-btn">Continue &rarr;</button>
-    </div>
-  </div>
+  {type:'pick', tag:'Body 1 \u00b7 the talks begin with choices', prog:'Body 1 of 3 \u00b7 claim',
+    h2:'Body paragraph 1: the topic sentence',
+    intro:'Your first point is that the settlement began with deliberate choices, and that both sides gave up things nobody could have forced from them. Pick the topic sentence that takes a position.',
+    correct:0,
+    opts:[
+      "The road to democracy began with decisions, and both sides then surrendered what could not have been taken from them.",
+      "A number of things happened in 1990 involving the government and the ANC.",
+      "Nothing really changed until the first election was actually held in 1994."
+    ],
+    expl:"<b>The first sentence takes a side you can defend.</b> The second sentence just says things happened, without arguing they were choices, so a marker reads it as narrative. The third sentence is contradicted by your own evidence: the unbannings and the Groote Schuur talks in 1990 changed the situation years before the vote.",
+    save:function(s){frame.b1ts=s.opts[0];}},
+  {type:'evidence', tag:'Body 1 \u00b7 the talks begin with choices', prog:'Body 1 of 3 \u00b7 evidence',
+    h2:'Now choose the evidence',
+    ts:"The road to democracy began with decisions, and both sides then surrendered what could not have been taken from them.",
+    intro:'Tap Use it for the facts that back this point about deliberate choices. Leave out the real facts that belong to a later paragraph.',
+    items:[
+      {t:"On 2 February 1990 De Klerk unbanned the ANC, the PAC and the SACP, and Mandela was released on 11 February 1990", use:true},
+      {t:"At the Groote Schuur Minute, their first signed agreement, in May 1990 both sides committed to ending violence and to negotiating", use:true},
+      {t:"At the Pretoria Minute in August 1990 the ANC suspended the armed struggle", use:true},
+      {t:"These were things neither side could have forced from the other: they were given up at the table", use:true},
+      {t:"The Boipatong massacre in June 1992 brought the talks crashing down", use:false, off:"that is the violence, the counter-argument in paragraph three"},
+      {t:"CODESA (the Convention for a Democratic South Africa) opened in December 1991 with nineteen delegations", use:false, off:"that is the formal talks, paragraph two"}
+    ],
+    expl:"<b>These four facts about the early choices back this point.</b> Boipatong and CODESA are real and important, but each belongs to a later paragraph. Match every fact to the point you are making, because a marker rewards evidence that fits the claim and passes over evidence that drifts.",
+    link:"So the process opened with choices, not with drift.",
+    save:function(s){frame.b1ev=s.chosen; frame.b1link=s.link;}},
 
-  <div class="modal-back hidden" id="added-modal">
-    <div class="modal">
-      <div class="modal-label">Added to your running summary</div>
-      <p id="added-text"></p>
-      <button class="btn-primary" id="added-close">Got it</button>
-    </div>
-  </div>
+  {type:'pick', tag:'Body 2 \u00b7 the formal talks show the will', prog:'Body 2 of 3 \u00b7 claim',
+    h2:'Body paragraph 2: the topic sentence',
+    intro:'Your second point is that the formal negotiations showed real commitment, and that leaders took risks to keep them going. Pick the topic sentence that takes a position.',
+    correct:0,
+    opts:[
+      "The formal talks showed how far the leaders were willing to go, and what they were willing to risk.",
+      "CODESA was a set of meetings that took place over a period of time.",
+      "The formal talks achieved nothing, because the violence undid all of them."
+    ],
+    expl:"<b>The first sentence takes a side:</b> it says the talks measured the leaders\u2019 will. The second sentence only names an event, so a marker sees no claim to reward. The third sentence overstates the case and abandons your line, since the talks did produce the Declaration of Intent and the referendum result.",
+    save:function(s){frame.b2ts=s.opts[0];}},
+  {type:'evidence', tag:'Body 2 \u00b7 the formal talks show the will', prog:'Body 2 of 3 \u00b7 evidence',
+    h2:'Now choose the evidence',
+    ts:"The formal talks showed how far the leaders were willing to go, and what they were willing to risk.",
+    intro:'Same job again: tap Use it for the facts that prove this point about the formal talks. Leave out the ones that belong elsewhere.',
+    items:[
+      {t:"CODESA 1 opened on 20 December 1991 with nineteen delegations", use:true},
+      {t:"Seventeen of them signed a Declaration of Intent committing to a united, democratic South Africa", use:true},
+      {t:"In March 1992 De Klerk risked his own position on a whites-only referendum and won a clear yes", use:true},
+      {t:"The vote gave him a mandate from his own supporters to keep negotiating", use:true},
+      {t:"The ANC suspended the armed struggle at the Pretoria Minute", use:false, off:"that is the early choices, paragraph one"},
+      {t:"Chris Hani was assassinated in April 1993", use:false, off:"that is the violence, paragraph three"}
+    ],
+    expl:"<b>These four facts about the formal talks build this point.</b> The Pretoria Minute is paragraph one, and the Hani assassination is the violence in paragraph three. Keep each fact in the paragraph it proves, or you blur the point a marker is trying to reward.",
+    link:"So the formal talks measured a real and tested commitment.",
+    save:function(s){frame.b2ev=s.chosen; frame.b2link=s.link;}},
 
-  <div class="modal-back hidden" id="done-modal">
-    <div class="modal">
-      <div class="modal-label">Lesson complete</div>
-      <h3>Build the Skeleton</h3>
-      <p>Tap Done to see What Stuck.</p>
-      <button class="btn-primary" id="done-close">Done</button>
-    </div>
-  </div>
+  {type:'pick', tag:'Body 3 \u00b7 counter-argument', prog:'Body 3 of 3 \u00b7 claim',
+    h2:'Body paragraph 3: the other side',
+    intro:'A to what extent answer has to weigh the strongest challenge before it lands. The hardest challenge here is the violence. Pick the topic sentence that states it fairly, then turns it.',
+    correct:0,
+    opts:[
+      "Against all this stands the violence, which nearly destroyed the talks: what settles the question is that the leaders returned after every attack.",
+      "There was also some violence during this period that caused problems.",
+      "The violence proves the leaders\u2019 will counted for nothing in the end."
+    ],
+    expl:"<b>The first sentence states the challenge fairly and then answers it,</b> which is what a counter-argument must do to earn you top marks. The second sentence is too weak to be a real challenge. The third sentence concedes the whole case, so your argument collapses.",
+    save:function(s){frame.c1ts=s.opts[0];}},
+  {type:'evidence', tag:'Body 3 \u00b7 counter-argument', prog:'Body 3 of 3 \u00b7 evidence',
+    h2:'The evidence for the other side, and the answer to it',
+    ts:"Against all this stands the violence, which nearly destroyed the talks: what settles the question is that the leaders returned after every attack.",
+    intro:'Here you show the violence was real, then show what followed each attack. Tap Use it for both halves. Leave out the facts that belong to the earlier paragraphs.',
+    items:[
+      {t:"The Boipatong massacre in June 1992 brought CODESA down, and unarmed marchers were shot at Bisho that September", use:true},
+      {t:"Chris Hani was assassinated in April 1993, and the country came close to open conflict", use:true},
+      {t:"Yet the Record of Understanding in September 1992, negotiated by Roelf Meyer and Cyril Ramaphosa, restarted the talks within three months of Boipatong", use:true},
+      {t:"Joe Slovo\u2019s sunset clause then broke the deadlock by offering the National Party a share of power for five years", use:true},
+      {t:"De Klerk won a whites-only referendum in March 1992", use:false, off:"that is the formal talks, paragraph two"},
+      {t:"The ANC was unbanned on 2 February 1990", use:false, off:"that is the early choices, paragraph one"}
+    ],
+    expl:"<b>The Boipatong, Bisho and Hani facts show the violence was a weapon aimed at the talks. The Record of Understanding and the sunset clause show the leaders chose to return each time.</b> The referendum and the unbanning are your earlier points, so they cannot carry the counter-argument. This paragraph is where you win the to what extent judgement a marker is waiting for.",
+    link:"So the violence set the terms of the test, and the leaders passed it each time.",
+    save:function(s){frame.c1ev=s.chosen; frame.c1link=s.link;}},
 
-  <div id="results-screen" class="hidden">
-    <div class="header-block">
-      <div class="eyebrow">Series complete</div>
-      <h1 class="masthead" style="font-size: clamp(1.7rem,4.8vw,2.5rem);">Where You Stand</h1>
-    </div>
-    <div class="score-row">
-      <div class="score-block"><div class="score-num"><span id="r-correct">0</span><span class="score-den">/<span id="r-total">0</span></span></div><div class="score-label">Argument moves</div></div>
-      <div class="score-block"><div class="score-num"><span id="r-pct">0</span><span class="score-den">%</span></div><div class="score-label">Accuracy</div></div>
-      <div class="score-block"><div class="score-num red" id="r-band">-</div><div class="score-label">Standard</div></div>
-    </div>
-    <div class="grade-desc" id="r-desc"></div>
-    <div class="breakdown"><div class="breakdown-label">By skill</div><div id="r-breakdown"></div></div>
-    <div class="card">
-      <div class="stage-tag">What you are holding</div>
-      <p class="quiet">An introduction that takes a stance, six body paragraphs carrying named evidence and dates, a counter-argument you answer, and a conclusion that lands a verdict.</p><p class="pull quiet">It is a skeleton at about 490 words. A 50 mark answer wants roughly 1000 to 1200.</p><p class="quiet">Do not memorise it. Set a timer for one hour, close everything, and write this question out by hand, adding the detail the skeleton leaves out. Then compare the two.</p>
-    </div>
-    <div class="nav" style="justify-content: center; gap: 0.7rem;"><button class="btn-secondary" id="redo-btn">&#8635; Restart lesson</button><button class="btn-primary" id="finish-btn">Finish &rarr;</button></div>
-    <div class="footer">Next: Knowledge check 2, to see what stuck across the five lessons.</div>
-  </div>
-</div>
+  {type:'pick', tag:'Conclusion \u00b7 the verdict', prog:'Verdict',
+    h2:'Land your verdict',
+    intro:'A conclusion weighs both sides and still decides. Pick the verdict that does both. Avoid the absolute one and the one that will not commit.',
+    correct:0,
+    opts:[
+      "So the will of the leaders explains the settlement to a great extent, though not completely. They were partly driven by events, and Inkatha joined barely a week before the vote. But the choice to return to the table after each attack was theirs, and it produced an election the ANC won with 62,7 per cent and a Government of National Unity that all three main parties joined.",
+      "The leaders\u2019 will was the only thing that mattered, and the violence and the pressure from below made no difference at all.",
+      "There were many causes at work, so it is impossible to say how much the leaders\u2019 will really mattered."
+    ],
+    expl:"<b>The first verdict concedes and still decides.</b> It admits what pushed the leaders, then holds the line that the choice to return was theirs, and it closes on the election result you can point to. The second verdict ignores the other side; the third verdict refuses to judge, which throws away the marks your conclusion should earn you.",
+    save:function(s){frame.verdict=s.opts[0];}},
 
-<script>
-const QUESTION = "Explain to what extent the drive and resolve of leaders from the different political parties during the negotiations brought about a democratic South Africa in 1994. Support your line of argument with relevant historical evidence. [50]";
-
-const ESSAY_SCREEN = {"label": "Your running summary", "heading": "The Skeleton of Your Answer", "intro": "Every line here is a topic sentence with the evidence that belongs to it. That is a skeleton, not a finished essay. Read it once for the shape: a stance in the first lines, dated evidence in every paragraph, one paragraph arguing against you, and a verdict at the end that says how far.", "outro": "Now read the next three screens. They tell you what this leaves out and what to do with it."};
-
-const BANDS = [
-  {
-    "min": 84,
-    "band": "Excellent",
-    "desc": "You can build an argued answer to the exam's marking standard. Write it out by hand under timed conditions next."
-  },
-  {
-    "min": 67,
-    "band": "Strong",
-    "desc": "The shape is right. Look again at the decisions you missed, then write the essay out under time."
-  },
-  {
-    "min": 50,
-    "band": "Solid",
-    "desc": "You are telling the story where you should be arguing. Reread the screen on what earns top marks, then run through it again."
-  },
-  {
-    "min": 34,
-    "band": "Patchy",
-    "desc": "Go back to Lesson 3 and Lesson 4, then return here. The difference between describing and arguing is what is costing you."
-  },
-  {
-    "min": 0,
-    "band": "Start again",
-    "desc": "Restart the series from Lesson 1. Every decision here depends on evidence from the four lessons before it."
-  }
+  {type:'frame'}
 ];
 
-const FLOW = [
-  {
-    "type": "narrative",
-    "stage": "Recognise",
-    "html": "<div class=\"stage-tag\">The exam question</div><h2>This Is Exam Standard</h2><p>This is a full essay question at exam standard, built against the way the exam is marked. Not a watered down version dressed up to look hard.</p><div class=\"qbox\"><div class=\"qlabel\">Grade 12 History, Paper 2 essay. 50 marks.</div><div class=\"qtext\">Explain to what extent the drive and resolve of leaders from the different political parties during the negotiations brought about a democratic South Africa in 1994. Support your line of argument with relevant historical evidence. [50]</div></div><p>Fifty marks. Roughly an hour, and two and a half to three pages by hand.</p><p>You arrive with four sentences, one from each lesson. Over the next eight decisions you turn those into a skeleton: a topic sentence and its evidence for every paragraph. Writing it out in full is the job you take away.</p>"
-  },
-  {
-    "type": "narrative",
-    "stage": "Destabilise",
-    "html": "<div class=\"stage-tag\">The command word</div><h2>Explain to What Extent</h2><p>Three words decide how you write this, and most lost marks in essay questions start with reading them wrongly.</p><p><strong>Explain to what extent</strong> asks how far something is true. Your answer needs one line of argument, held from the first paragraph to the last. Not whether. A yes with no limits, or a no with no concessions, cannot reach the top marks no matter how much you know, because the question was asking you to measure and you answered a different question.</p><p>Note what it is not. It does not say critically discuss, so you are not required to include a counter-argument, meaning a paragraph arguing the other way. You are going to include one anyway, because this question cannot be answered honestly without it, and because it makes the verdict at the end mean something.</p><p>The other thing the question fixes is the range: the negotiation process, ending with democracy in 1994. Anything after the election belongs to a different question.</p>",
-    "terms": [
-      {
-        "t": "command word",
-        "d": "The instruction in an exam question. It tells you what to do, not just what to write about."
-      },
-      {
-        "t": "line of argument",
-        "d": "The single position your whole essay defends, stated at the start and held to the end."
-      },
-      {
-        "t": "counter-argument",
-        "d": "A paragraph putting the strongest case against your own line, which you then answer."
-      }
-    ]
-  },
-  {
-    "type": "question",
-    "stage": "Destabilise",
-    "level": "Argue",
-    "q": "Which opening line answers the command word properly?",
-    "options": [
-      "Political will was necessary but never sufficient, and that is how far it goes",
-      "Political will and determination were the sole reason South Africa became a democracy",
-      "The negotiation process ran from 1989 to the first democratic election in April 1994",
-      "It is difficult to say whether political will mattered, since many factors were involved"
-    ],
-    "correct": 0,
-    "explanation": "{opt0} says how far, which is what the command word asks for. {opt1} says political will was the only reason, and that can't be defended. {opt2} tells what happened and takes no position. {opt3} hedges and never commits. Never open by announcing what the answer is going to do. Write the position itself."
-  },
-  {
-    "type": "narrative",
-    "stage": "Act",
-    "html": "<div class=\"stage-tag\">Your eight decisions</div><h2>Eight Paragraphs, Three Versions of Each</h2><p>For each paragraph you get three versions. Each one is a topic sentence with its evidence attached, which is the bone of a paragraph rather than the whole of it. One argues. One tells the story without arguing from it, which is the most common way strong answers lose marks. One takes a line the evidence will not carry.</p><p>Pick one and it joins your answer, which grows down the screen as you go.</p><p>The marking does not fix which way your answer should come out. It says the will of leaders led to democracy to a greater or lesser extent, so both lines are markable. The choice of line is yours. Defending it is not optional.</p>"
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Argue",
-    "build": true,
-    "part": "The political will of leaders was necessary but never sufficient. What produced a democratic South Africa in 1994 was that leaders from several parties chose, repeatedly and against their own supporters, to return to the table after each attack that should have ended the process.",
-    "q": "Decision 1. Your introduction has to take a stance. Which one does?",
-    "options": [
-      "The political will of leaders was necessary but never sufficient. What produced a democratic South Africa in 1994 was that leaders from several parties chose, repeatedly and against their own supporters, to return to the table after each attack that should have ended the process.",
-      "Between 1989 and 1994 South Africa moved from apartheid rule to democracy through a long process of negotiation involving the National Party, the ANC and many other parties, which ended in the first democratic election of April 1994 and a Government of National Unity being formed.",
-      "The negotiations succeeded because international sanctions and the end of the Cold War had left the apartheid government with no other choice available to it, and so the will of the individual leaders involved made almost no difference at all to the eventual outcome in 1994."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} says how far, names who acted, and points at what the rest of the answer proves. {opt1} is true and takes no side, so what follows can only tell the story. {opt2} is arguable, but it throws away everything gathered in Lessons 2 and 4."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Evidence",
-    "build": true,
-    "part": "The process began with decisions rather than with drift. PW Botha was replaced by FW de Klerk in 1989, and on 2 February 1990 De Klerk unbanned the ANC, the PAC and the SACP. Nelson Mandela was released without conditions on 11 February 1990.",
-    "q": "Decision 2. Your context paragraph. Which one sets up your line instead of just filling space?",
-    "options": [
-      "The process began with decisions rather than with drift. PW Botha was replaced by FW de Klerk in 1989, and on 2 February 1990 De Klerk unbanned the ANC, the PAC and the SACP. Nelson Mandela was released without conditions on 11 February 1990.",
-      "PW Botha stepped down as president during 1989 after suffering a stroke, and was replaced by FW de Klerk. In February 1990 De Klerk announced the unbanning of the ANC, the PAC and the SACP, and Nelson Mandela was then released from prison on 11 February 1990.",
-      "By 1989 the apartheid state had effectively collapsed already, so the announcements De Klerk made in February 1990 did no more than recognise a defeat that had happened, and neither he nor Mandela had any genuine choices left available to them by that point."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} and {opt1} carry the same three facts. The difference is the first clause, which says what the facts are for. {opt2} says the state had already collapsed. It hadn't: it still ran the police, the army and parliament."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Evidence",
-    "build": true,
-    "part": "Both sides then surrendered things that could not have been taken from them. At Groote Schuur on 2 May 1990 they committed themselves to ending violence and to negotiating, and at the Pretoria Minute in August 1990 the ANC suspended the armed struggle while the government lifted the state of emergency. The National Peace Accord was later signed by 27 political organisations.",
-    "q": "Decision 3. Your first body paragraph, on the early agreements. Which version argues from them?",
-    "options": [
-      "Both sides then surrendered things that could not have been taken from them. At Groote Schuur on 2 May 1990 they committed themselves to ending violence and to negotiating, and at the Pretoria Minute in August 1990 the ANC suspended the armed struggle while the government lifted the state of emergency. The National Peace Accord was later signed by 27 political organisations.",
-      "The two sides met at Groote Schuur in Cape Town on 2 May 1990 and again in Pretoria during August 1990, where the ANC agreed to suspend its armed struggle and the government agreed to lift the state of emergency that had been in force. The National Peace Accord was afterwards signed by 27 different political organisations from across the country during the following year.",
-      "The Groote Schuur and Pretoria Minutes of 1990 were one sided agreements in which the ANC surrendered its armed struggle and received very little of any value in return from the government of the day, which shows that only one of the two sides involved in these negotiations ever made a concession during this period that genuinely mattered to it."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} starts with the claim and then proves it. That's what a body paragraph does. {opt1} has the same facts and no claim, so nobody can tell what you think. {opt2} says only the ANC conceded, and the state of emergency was lifted at that same meeting."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Weigh",
-    "build": true,
-    "part": "Formal talks showed both the will and its limits. CODESA 1 opened on 20 December 1991 with nineteen delegations, seventeen of which signed a Declaration of Intent, and in March 1992 De Klerk risked his own position on a whites only referendum. CODESA 2 still deadlocked in May 1992 over the majority an elected assembly would need to adopt a constitution.",
-    "q": "Decision 4. CODESA and the referendum. Which version weighs them?",
-    "options": [
-      "Formal talks showed both the will and its limits. CODESA 1 opened on 20 December 1991 with nineteen delegations, seventeen of which signed a Declaration of Intent, and in March 1992 De Klerk risked his own position on a whites only referendum. CODESA 2 still deadlocked in May 1992 over the majority an elected assembly would need to adopt a constitution.",
-      "CODESA opened at the World Trade Centre at Kempton Park on 20 December 1991 with nineteen political delegations represented, and seventeen of those delegations went on to sign a Declaration of Intent. In March 1992 De Klerk held a referendum among white voters only, and the second CODESA plenary then broke down during May of that same year without reaching any agreement.",
-      "CODESA proved that the negotiations of this period were working smoothly, since nineteen delegations signed the Declaration of Intent and reached full agreement on the new constitution, which means that the breakdown of the second plenary afterwards was only a short delay of no real importance at all to the wider negotiation process."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} shows the same evidence pointing two ways, which is what how far means in practice. {opt1} lists the events and judges none of them. {opt2} says the parties agreed on the constitution. They didn't, and CODESA 2 then failed on exactly that."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Weigh",
-    "build": true,
-    "part": "Against this stands the violence, which was not background noise but a weapon aimed at the talks. The Boipatong attack in the Vaal Triangle in June 1992 brought CODESA down, unarmed marchers were shot at Bisho that September, Chris Hani was assassinated on 10 April 1993, and the AWB drove an armoured vehicle into the World Trade Centre that June. Each attack stopped the negotiations.",
-    "q": "Decision 5. The case against your own line. Which version states it at full strength?",
-    "options": [
-      "Against this stands the violence, which was not background noise but a weapon aimed at the talks. The Boipatong attack in the Vaal Triangle in June 1992 brought CODESA down, unarmed marchers were shot at Bisho that September, Chris Hani was assassinated on 10 April 1993, and the AWB drove an armoured vehicle into the World Trade Centre that June. Each attack stopped the negotiations.",
-      "There was a great deal of political violence during this period of the negotiations, including the attack at Boipatong in the Vaal Triangle during June 1992, the shooting of unarmed marchers at Bisho in September 1992, the assassination of Chris Hani during April 1993, the AWB attack on the World Trade Centre, and the later killings at the St James church and at the Heidelberg Tavern in Cape Town.",
-      "The violence of these years was certainly serious in itself, but it never really threatened the outcome of the negotiations at any stage of the process, because the leaders on both sides had already decided privately among themselves that a settlement was going to be reached whatever happened out in the townships and the cities of the country at the time."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} gives the violence a purpose and a result. That's how you argue the case against yourself. {opt1} is a list of attacks, which proves nothing about the talks. {opt2} refuses to concede anything, which leaves nothing to answer next."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Evidence",
-    "build": true,
-    "part": "What answers the violence is what followed each attack. The Record of Understanding of September 1992, negotiated by Roelf Meyer and Cyril Ramaphosa, restarted the talks within three months of Boipatong. Joe Slovo's sunset clause then offered every party above five per cent a place in a Government of National Unity. Mandela calmed the country on television after Hani was killed, multi-party talks resumed at the World Trade Centre, and the election was set for 27 to 29 April 1994.",
-    "q": "Decision 6. Your answer to the counter-case. Which version answers it?",
-    "options": [
-      "What answers the violence is what followed each attack. The Record of Understanding of September 1992, negotiated by Roelf Meyer and Cyril Ramaphosa, restarted the talks within three months of Boipatong. Joe Slovo's sunset clause then offered every party above five per cent a place in a Government of National Unity. Mandela calmed the country on television after Hani was killed, multi-party talks resumed at the World Trade Centre, and the election was set for 27 to 29 April 1994.",
-      "In September 1992 Roelf Meyer of the National Party and Cyril Ramaphosa of the ANC signed the Record of Understanding, which committed both sides to peace and to negotiation, and Joe Slovo afterwards proposed his sunset clause, under which any party above five per cent would share in government. Mandela spoke on television after Hani was killed, multi-party negotiations then resumed at the World Trade Centre, and the date of the first democratic election was set for 27 to 29 April 1994.",
-      "The Record of Understanding of September 1992 and the sunset clause that was proposed shortly afterwards were both concessions the ANC was forced into accepting because it had been steadily losing the negotiations to the National Party, and they therefore show real weakness on the part of its leaders during this period rather than any real political will on the part of the movement at all."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} sets the same evidence up as an answer to the paragraph before it. That link is what turns two paragraphs into an argument. {opt1} has the facts and no link. {opt2} says the sunset clause was forced on the ANC. Slovo was in the ANC alliance and proposed it."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Weigh",
-    "build": true,
-    "part": "It can be argued that leaders were driven by events rather than driving them, since the election was possible only through compromise and the Inkatha Freedom Party agreed to take part barely a week before voting began. Even so, the compromises were offered and the party was brought in by leaders who could have refused to do either.",
-    "q": "Decision 7. The counter-argument and your reply to it. Which version keeps control?",
-    "options": [
-      "It can be argued that leaders were driven by events rather than driving them, since the election was possible only through compromise and the Inkatha Freedom Party agreed to take part barely a week before voting began. Even so, the compromises were offered and the party was brought in by leaders who could have refused to do either.",
-      "The first democratic election was held as the result of a compromise reached between the various political parties at the negotiating table, and the Inkatha Freedom Party only agreed to take part about one week before the voting began, which meant that its name had to be added to the ballot papers that had already been printed for the vote.",
-      "Because the election was only made possible by a compromise between the parties, and because the Inkatha Freedom Party joined at the very last minute before the vote itself, the outcome in 1994 was in reality decided by events on the ground rather than by the choices of the leaders who were sitting at the table."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} raises the objection and then answers it. The words even so are what turn it around. {opt1} raises it and never replies, so the point against you stands. {opt2} gives up the whole case in the second last paragraph."
-  },
-  {
-    "type": "question",
-    "stage": "Act",
-    "level": "Argue",
-    "build": true,
-    "part": "The evidence therefore supports the claim to a great extent, though not completely. The ANC won 62,7 per cent of the vote, the National Party 20,4 per cent and the Inkatha Freedom Party 10,5 per cent, and all three entered the Government of National Unity exactly as the sunset clause had promised, with Mandela as president and Mbeki and De Klerk as his deputies. Political will did not remove the violence. It outlasted it.",
-    "q": "Decision 8. Your conclusion. Which one lands a verdict?",
-    "options": [
-      "The evidence therefore supports the claim to a great extent, though not completely. The ANC won 62,7 per cent of the vote, the National Party 20,4 per cent and the Inkatha Freedom Party 10,5 per cent, and all three entered the Government of National Unity exactly as the sunset clause had promised, with Mandela as president and Mbeki and De Klerk as his deputies. Political will did not remove the violence. It outlasted it.",
-      "In the first democratic election, held from 27 to 29 April 1994, the ANC won 62,7 per cent of the vote, the National Party won 20,4 per cent and the Inkatha Freedom Party won 10,5 per cent of the vote. A Government of National Unity was then formed by the three of them, and Nelson Mandela became president with Thabo Mbeki and FW de Klerk serving alongside him as his two deputy presidents in the new cabinet.",
-      "In conclusion, the political will and determination of the leaders involved was entirely responsible for the coming of democracy in South Africa in 1994, and the violence of those years, the mass action of the trade unions and the international pressure on the government made no real contribution of any kind at all to what happened during that year in South Africa."
-    ],
-    "correct": 0,
-    "explanation": "{opt0} answers the question in its first sentence and then backs it. To a great extent, though not completely, is the how far the question asked for. {opt1} tells the story of the ending and never returns to the question. {opt2} says will was entirely responsible, which contradicts the paragraph on the violence."
-  },
-  {
-    "type": "essay",
-    "stage": "Transfer"
-  },
-  {
-    "type": "narrative",
-    "stage": "Transfer",
-    "html": "<div class=\"stage-tag\">Before you go</div><h2>What You Are Holding Is a Skeleton</h2><p>It has the right shape. It is not a full answer, and it is worth knowing exactly why.</p><ul class=\"blist\"><li><strong>It is about 490 words.</strong> A 50 mark essay wants roughly 1000 to 1200, or two and a half to three pages. Yours needs to be about twice this length.</li><li><strong>Two or three facts a paragraph.</strong> A strong answer carries more than that, and explains each one instead of listing it.</li><li><strong>The concession gets one sentence.</strong> The paragraph on the violence should give the other side three or four, then answer it.</li><li><strong>No figures except the result.</strong> No 69 per cent in the referendum, no nineteen delegations, no 27 organisations, no five working groups.</li></ul>"
-  },
-  {
-    "type": "narrative",
-    "stage": "Transfer",
-    "html": "<div class=\"stage-tag\">Before you go</div><h2>What It Leaves Out</h2><p>All of this is in Lessons 1 to 4 and none of it reached the answer:</p><ul class=\"blist leaf\"><li>The <strong>Harare Declaration</strong> and its five conditions. The <strong>October 1989</strong> release of Sisulu and the Rivonia prisoners.</li><li>The repeal of the three pillars in <strong>June 1991</strong>. <strong>Inkathagate</strong>. The <strong>DF Malan Accord</strong>.</li><li>The five <strong>working groups</strong>, and which one could not report. <strong>COSAG</strong> and the parties the settlement was leaving behind.</li><li>The <strong>interim constitution</strong>, the <strong>Transitional Executive Council</strong> and the <strong>Independent Electoral Commission</strong>.</li><li><strong>Bophuthatswana</strong>. <strong>Walus</strong> and <strong>Derby-Lewis</strong>. The turnout and the provincial results.</li></ul><p>Put the ones that serve your line into the paragraph where they belong.</p>"
-  },
-  {
-    "type": "narrative",
-    "stage": "Transfer",
-    "html": "<div class=\"stage-tag\">Before you go</div><h2>Do Not Learn This Off By Heart</h2><p>This answer fits one question. The paper will not ask that question again.</p><p>Here is a second question on the same content, set the way Paper 2 sets it:</p><div class=\"qbox\"><div class=\"qlabel\">Grade 12 History, Paper 2 essay. 50 marks.</div><div class=\"qtext\">On his own, Nelson Rolihlahla Mandela brought about a free and democratic South Africa in 1994. Do you agree with this statement?</div></div><p>Same period, same facts, different question. It wants one man weighed against many, and it wants a yes or no with reasons, not a how far.</p><p>Most of your evidence still works. Your line does not. Learn the evidence and the four summary sentences. Rebuild the argument to fit whatever is on the paper. A memorised answer also reads like one, and a marker who sees the same paragraphs from a whole class stops crediting them.</p>"
-  }
-];
-
-const DIFF = {
-  Argue:{ label:"Argue &middot; take a line", cls:"chip-argue" },
-  Evidence:{ label:"Evidence &middot; back it up", cls:"chip-evidence" },
-  Weigh:{ label:"Weigh &middot; to what extent", cls:"chip-weigh" }
-};
-const KIND = {
-  everyday:{ label:"Your instinct", cls:"chip-instinct" },
-  reveal:{ label:"Plot twist", cls:"chip-instinct" },
-  decision:{ label:"Your call", cls:"chip-instinct" }
-};
-const LEVELS = ["Argue","Evidence","Weigh"];
-
-const state = { idx:0, answers:{}, revealed:{}, order:{}, picks:{}, placed:{}, added:{} };
-const questionIds = FLOW.map((f,i)=>f.type==="question"?i:null).filter(i=>i!==null);
-const assessedIds = FLOW.map((f,i)=>(f.type==="question"&&f.level)?i:null).filter(i=>i!==null);
-const buildIds = FLOW.map((f,i)=>f.build?i:null).filter(i=>i!==null);
-const totalQ = assessedIds.length;
-
-const startScreen=document.getElementById("start-screen");
-const flowScreen=document.getElementById("flow-screen");
-const resultsScreen=document.getElementById("results-screen");
-const topBar=document.getElementById("top-bar");
-const card=document.getElementById("flow-card");
-const backBtn=document.getElementById("back-btn");
-const nextBtn=document.getElementById("next-btn");
-
-const SKIP_TO = -1;
-function beginAt(i){
-  state.idx = i;
-  startScreen.classList.add("hidden"); flowScreen.classList.remove("hidden"); topBar.classList.remove("hidden"); render();
-}
-document.getElementById("begin-btn").addEventListener("click",()=>beginAt(0));
-if (SKIP_TO > 0 && SKIP_TO < FLOW.length) {
-  const sb=document.getElementById("skip-btn");
-  sb.classList.remove("hidden");
-  sb.addEventListener("click",()=>beginAt(SKIP_TO));
-}
-backBtn.addEventListener("click",()=>{
-  if(state.idx>0){ state.idx--; render(); }
-  else { flowScreen.classList.add("hidden"); topBar.classList.add("hidden"); startScreen.classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
-});
-nextBtn.addEventListener("click",()=>{ if(state.idx<FLOW.length-1){state.idx++;render();} else {showResults();} });
-document.getElementById("redo-btn").addEventListener("click",()=>location.reload());
-const addedModal=document.getElementById("added-modal");
-document.getElementById("added-close").addEventListener("click",()=>addedModal.classList.add("hidden"));
-addedModal.addEventListener("click",(e)=>{ if(e.target===addedModal) addedModal.classList.add("hidden"); });
-
+var stage=document.getElementById('stage');
+function next(){ idx++; render(); window.scrollTo(0,0); }
 function render(){
-  const item=FLOW[state.idx];
-  document.getElementById("step-count").textContent=`Step ${state.idx+1} of ${FLOW.length}`;
-  document.getElementById("fill").style.width=((state.idx+1)/FLOW.length*100)+"%";
-  backBtn.innerHTML = state.idx===0 ? "&larr; Back to the start" : "&larr; Back";
-  if(item.type==="story") renderStory(item);
-  else if(item.type==="summary") renderSummary(item);
-  else if(item.type==="question") renderQuestion(item);
-  else if(item.type==="essay") renderEssay();
-  else if(item.type==="source") renderSource(item);
-  else renderStatic(item);
-  if(item.type==="question") nextBtn.disabled=!state.revealed[state.idx];
-  else if(item.type!=="story") nextBtn.disabled=false;
-  nextBtn.innerHTML = state.idx===FLOW.length-1 ? "See results &rarr;" : "Continue &rarr;";
-  window.scrollTo({top:0,behavior:"smooth"});
+  var s=STEPS[idx];
+  if(s.type==='cover') return renderCover();
+  if(s.type==='pick') return renderPick(s);
+  if(s.type==='evidence') return renderEvidence(s);
+  if(s.type==='frame') return renderFrame();
+}
+function prog(s){ return s.prog?('<div class="cap-prog">Step '+idx+' of '+(STEPS.length-2)+' \u00b7 '+s.prog+'</div>'):''; }
+
+function renderCover(){
+  var lines=COVER.lines.map(function(l){return '<span>'+esc(l)+'</span>';}).join('<br>');
+  stage.innerHTML='<div class="cover"><div class="cover-eyebrow">'+COVER.eyebrow+'</div>'+
+    '<h1 class="cover-title">'+esc(COVER.title)+'</h1><div class="flourish"></div>'+
+    '<div class="cover-line" id="cover-line">'+lines+'</div>'+
+    '<button class="btn-primary btn-begin" id="begin-btn">Begin <span class="sa">&rarr;</span></button></div>';
+  var sp=[].slice.call(document.querySelectorAll('#cover-line span'));
+  sp.forEach(function(x,i){setTimeout(function(){x.classList.add('vis');}, 300+i*450);});
+  document.getElementById('begin-btn').onclick=next;
 }
 
-function renderSummary(item){
-  const parts=buildIds.filter(i=>state.revealed[i]).map(i=>FLOW[i].part);
-  card.innerHTML='<div class="stage-tag">'+item.label+'</div><h2>'+item.heading+'</h2>'
-    +'<div class="essaypanel">'+parts.map(p=>'<p>'+p+'</p>').join("")+'</div>'
-    +(item.note?'<p style="margin-top:1.1rem;color:var(--ink-soft);">'+item.note+'</p>':'');
-}
-function renderEssay(){
-  const parts=buildIds.map(i=>FLOW[i].part);
-  card.innerHTML=`<div class="stage-tag">${ESSAY_SCREEN.label}</div><h2>${ESSAY_SCREEN.heading}</h2>
-    <p>${ESSAY_SCREEN.intro}</p>
-    <div class="finalessay"><div class="fq">${QUESTION}</div>${parts.map(p=>`<p>${p}</p>`).join("")}</div>
-    <p style="margin-top:1.1rem;color:var(--ink-soft);">${ESSAY_SCREEN.outro}</p>`;
-}
-function termsBlock(item){
-  if(!item.terms || !item.terms.length) return "";
-  const chips=item.terms.map((x,i)=>`<button class="term-btn" data-term="${i}">${x.t}<span class="plus">+</span></button>`).join("");
-  const defs=item.terms.map((x,i)=>`<div class="term-def" data-termdef="${i}"><strong>${x.t}</strong>${x.d}</div>`).join("");
-  return `<div class="terms"><div class="terms-label">Key terms &middot; tap to open</div><div class="term-row">${chips}</div>${defs}</div>`;
-}
-let lineTimers=[];
-function clearLines(){ lineTimers.forEach(clearTimeout); lineTimers=[]; }
-function renderStory(item){
-  clearLines();
-  let h='<div class="story"><div class="story-marker"><div class="story-num">'+item.marker+'</div>'
-      +'<div class="story-unit">'+item.markerLabel+'</div></div><div class="story-rule"></div>';
-  item.lines.forEach((l,i)=>{
-    const cls = i===item.lines.length-1 ? "story-line last" : "story-line";
-    h+='<div class="'+cls+'" id="sline_'+i+'">'+l+'</div>';
-  });
-  h+='</div>';
-  card.innerHTML=h;
-  nextBtn.disabled=true;
-  const step=650;
-  item.lines.forEach((_,i)=>{
-    lineTimers.push(setTimeout(()=>{
-      const el=document.getElementById("sline_"+i);
-      if(el) el.classList.add("vis");
-    }, 250+(i*step)));
-  });
-  lineTimers.push(setTimeout(()=>{ nextBtn.disabled=false; }, 250+(item.lines.length*step)));
+function renderPick(s){
+  var chosen=null;
+  function draw(){
+    var opts=s.opts.map(function(o,i){
+      var cls='option', mark='';
+      if(chosen!==null){ cls+=' selected'; if(i===s.correct){cls+=' correct'; mark='<span class="opt-mark">&#10003;</span>';} else if(i===chosen){cls+=' wrong'; mark='<span class="opt-mark">&#10007;</span>';} else {cls+=' dimmed';} }
+      return '<button class="'+cls+'" data-i="'+i+'"'+(chosen!==null?' disabled':'')+'><span class="opt-letter">'+String.fromCharCode(65+i)+'</span><span class="opt-text">'+esc(o)+'</span>'+mark+'</button>';
+    }).join('');
+    var tail = chosen!==null ? '<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+s.expl+'</div></div><div class="cap-actions" style="margin-top:1.2rem"><button class="btn-primary" id="cont">Continue</button></div>' : '';
+    stage.innerHTML=prog(s)+'<div class="card"><div class="stage-tag">'+s.tag+'</div><h2>'+esc(s.h2)+'</h2><p class="cap-intro">'+s.intro+'</p><div class="options">'+opts+'</div>'+tail+'</div>';
+    if(chosen===null){ [].forEach.call(document.querySelectorAll('.option'),function(b){ b.onclick=function(){ chosen=+b.getAttribute('data-i'); draw(); }; }); }
+    else { document.getElementById('cont').onclick=function(){ s.save(s); next(); }; }
+  }
+  draw();
 }
 
-// ---- carousel ----
-function bindCarousels(){
-  const boxes=card.querySelectorAll("[data-car]");
-  if(boxes.length){ nextBtn.disabled=true; }
-  const seen=[];
-  const checkAll=()=>{ if(seen.every(s=>s)) nextBtn.disabled=false; };
-  boxes.forEach((box,bi)=>{
-    const items=JSON.parse(box.getAttribute("data-car"));
-    if(!box.querySelector("[data-car-prompt]")){
-      box.insertAdjacentHTML("afterbegin",'<div class="car-prompt" data-car-prompt></div>');
+function renderEvidence(s){
+  var done=false, state={};
+  function draw(){
+    var rows=s.items.map(function(it,i){
+      var cls='evrow', right='';
+      if(state[i]&&!done) cls+=' use';
+      if(done){ var u=!!state[i]; if(it.use&&u){cls+=' ok';right='<span class="evtag y">USE</span>';} else if(it.use&&!u){cls+=' miss';right='<span class="evtag y">USE</span>';} else if(!it.use&&u){cls+=' wrong';right='<span class="evtag n">LEAVE OUT</span>';} else {right='<span class="evtag n">LEAVE OUT</span>';} }
+      var off = (done&&it.off)?'<span class="off">'+esc(it.off)+'</span>':'';
+      var ctrl = done ? right : '<button class="evtoggle" data-i="'+i+'">'+(state[i]?'Using \u2713':'Use it')+'</button>';
+      return '<div class="'+cls+'"><span class="evtext">'+esc(it.t)+off+'</span>'+ctrl+'</div>';
+    }).join('');
+    var foot;
+    if(!done) foot='<div class="cap-actions"><button class="btn-primary" id="chk" disabled>Check my selection</button></div>';
+    else foot='<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+s.expl+'</div></div><div class="cap-actions" style="margin-top:1.2rem"><button class="btn-primary" id="cont">Continue</button></div>';
+    stage.innerHTML=prog(s)+'<div class="card"><div class="stage-tag">'+s.tag+'</div><h2>'+esc(s.h2)+'</h2>'+
+      '<div class="yourpoint"><b>Your point</b>'+esc(s.ts)+'</div><p class="cap-intro">'+s.intro+'</p><div class="evlist">'+rows+'</div>'+foot+'</div>';
+    if(!done){
+      [].forEach.call(document.querySelectorAll('.evtoggle'),function(b){ b.onclick=function(){ var i=+b.getAttribute('data-i'); state[i]=!state[i]; draw(); }; });
+      document.getElementById('chk').disabled=Object.keys(state).filter(function(k){return state[k];}).length===0;
+      document.getElementById('chk').onclick=function(){ done=true; draw(); };
+    } else {
+      s.chosen=s.items.filter(function(x,i){return state[i]&&x.use;}).map(function(x){return x.t;});
+      if(s.chosen.length===0) s.chosen=s.items.filter(function(x){return x.use;}).map(function(x){return x.t;});
+      document.getElementById('cont').onclick=function(){ s.save(s); next(); };
     }
-    const viewed=new Array(items.length).fill(false);
-    seen[bi]=false;
-    let i=0;
-    const frame=box.querySelector("[data-car-body]");
-    const count=box.querySelector("[data-car-count]");
-    const dots=box.querySelectorAll("[data-car-dot]");
-    const hint=box.querySelector("[data-car-hint]");
-    const prompt=box.querySelector("[data-car-prompt]");
-    const draw=()=>{
-      frame.innerHTML=items[i];
-      viewed[i]=true;
-      count.textContent=(i+1)+" of "+items.length;
-      dots.forEach((d,j)=>{ d.classList.toggle("on", j===i); d.classList.toggle("read", viewed[j]); });
-      if(viewed.every(v=>v)){ seen[bi]=true; checkAll(); }
-      const left=viewed.filter(v=>!v).length;
-      if(hint) hint.textContent = left ? left+" more to read" : "All read";
-      if(prompt){
-        prompt.innerHTML = left
-          ? '<span class="cp-mark">&rarr;</span><span>Tap through all '+items.length+' cards. Continue unlocks once you have read them.</span>'
-          : '<span class="cp-mark">&#10003;</span><span>All '+items.length+' read. Continue is unlocked.</span>';
-        prompt.classList.toggle("done", left===0);
-      }
-    };
-    box.querySelector("[data-car-prev]").addEventListener("click",()=>{ i=(i-1+items.length)%items.length; draw(); });
-    box.querySelector("[data-car-next]").addEventListener("click",()=>{ i=(i+1)%items.length; draw(); });
-    dots.forEach((d,j)=>d.addEventListener("click",()=>{ i=j; draw(); }));
-    let x0=null;
-    box.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
-    box.addEventListener("touchend",e=>{
-      if(x0===null) return;
-      const dx=e.changedTouches[0].clientX-x0;
-      if(Math.abs(dx)>40){ i=(i+(dx<0?1:items.length-1))%items.length; draw(); }
-      x0=null;
-    },{passive:true});
-    draw();
-  });
+  }
+  draw();
 }
 
-// ---- put in order ----
-function renderOrder(item, gi){
-  const revealed=state.revealed[gi];
-  const picked=state.picks[gi]||[];
-  if(!state.order[gi]){
-    const arr=item.items.map((_,i)=>i);
-    for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
-    state.order[gi]=arr;
-  }
-  const tag=DIFF[item.level];
-  let chosen="";
-  picked.forEach((orig,pos)=>{
-    let cls="ord-slot filled";
-    if(revealed) cls+= (orig===pos ? " right" : " wrong");
-    chosen+='<button class="'+cls+'" data-drop="'+pos+'" '+(revealed?"disabled":"")+'>'
-      +'<span class="ord-rank">'+(pos+1)+'</span><span class="ord-txt">'+item.items[orig]+'</span>'
-      +(revealed?"":'<span class="ord-x">&#10007;</span>')+'</button>';
-  });
-  let pool="";
-  state.order[gi].forEach(orig=>{
-    if(picked.indexOf(orig)!==-1) return;
-    pool+='<button class="ord-chip" data-pick="'+orig+'" '+(revealed?"disabled":"")+'>'+item.items[orig]+'</button>';
-  });
-  const all=picked.length===item.items.length;
-  card.innerHTML='<div class="stage-tag"><span class="chip '+tag.cls+'">'+tag.label+'</span></div>'
-    +'<div class="q-text">'+item.q+'</div>'
-    +'<div class="sort-prompt">Tap the events in order, earliest first. Tap one you have placed to take it back.</div>'
-    +(chosen?'<div class="ord-strip">'+chosen+'</div>':'')
-    +(pool?'<div class="ord-pool">'+pool+'</div>':'')
-    +'<div class="ord-actions"><button class="btn-small" id="ord-check" '+((!all||revealed)?"disabled":"")+'>Check my order</button></div>'
-    +(revealed?'<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+item.explanation+'</div></div>':"");
-  if(!revealed){
-    card.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{
-      state.picks[gi]=(state.picks[gi]||[]).concat([parseInt(b.dataset.pick)]); render();
-    }));
-    card.querySelectorAll("[data-drop]").forEach(b=>b.addEventListener("click",()=>{
-      const pos=parseInt(b.dataset.drop);
-      const arr=(state.picks[gi]||[]).slice(); arr.splice(pos,1);
-      state.picks[gi]=arr; render();
-    }));
-    const ch=document.getElementById("ord-check");
-    if(ch) ch.addEventListener("click",()=>{
-      const pk=state.picks[gi]||[];
-      state.answers[gi]= pk.every((v,i)=>v===i) ? item.correct : -1;
-      state.revealed[gi]=true; render();
-    });
-  }
+function renderFrame(){
+  function ul(a){return '<ul>'+(a||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+  var f='<div class="fp"><div class="frole">Line of argument</div><div class="fts">'+esc(frame.arg)+'</div></div>'+
+    '<div class="fp"><div class="frole">Body 1 \u00b7 the talks begin with choices</div><div class="fts">'+esc(frame.b1ts)+'</div><div class="flabel">Evidence</div>'+ul(frame.b1ev)+'<div class="flink">Link: '+esc(frame.b1link)+'</div></div>'+
+    '<div class="fp"><div class="frole">Body 2 \u00b7 the formal talks show the will</div><div class="fts">'+esc(frame.b2ts)+'</div><div class="flabel">Evidence</div>'+ul(frame.b2ev)+'<div class="flink">Link: '+esc(frame.b2link)+'</div></div>'+
+    '<div class="fp"><div class="frole">Body 3 \u00b7 counter-argument</div><div class="fts">'+esc(frame.c1ts)+'</div><div class="flabel">Evidence for the other side, and the answer</div>'+ul(frame.c1ev)+'<div class="flink">Turn: '+esc(frame.c1link)+'</div></div>'+
+    '<div class="fp"><div class="frole">Verdict</div><div class="fts">'+esc(frame.verdict)+'</div></div>';
+  stage.innerHTML='<div class="card"><div class="stage-tag">Your writing frame</div><h2>Take this away and write it up</h2>'+
+    '<p class="cap-intro">This is the shape of a top essay: a clear line, three paragraphs each with a claim and its evidence, and a verdict that decides. You built every choice in it.</p>'+
+    '<div class="frame">'+f+'</div>'+
+    '<div class="writeup"><b>Now write the essay in full, in your own words.</b><div class="wsub">The frame gives you the shape and the facts. Turning these notes into full sentences, in the exam, is the part only you can do.</div></div></div>';
 }
 
-// ---- sort into two groups ----
-function renderSort(item, gi){
-  const revealed=state.revealed[gi];
-  const placed=state.placed[gi]||{};
-  const tag=DIFF[item.level];
-  const cols=item.groups.map((g,ci)=>{
-    let tags="";
-    item.items.forEach((it,ii)=>{
-      if(placed[ii]!==ci) return;
-      let cls="sort-tag";
-      if(revealed) cls+= (item.answers[ii]===ci ? " right" : " wrong");
-      tags+='<button class="'+cls+'" data-unplace="'+ii+'" '+(revealed?"disabled":"")+'>'+it+'</button>';
-    });
-    return '<div class="sort-col"><h4>'+g+'</h4>'+tags+'</div>';
-  }).join("");
-  let pool="";
-  item.items.forEach((it,ii)=>{
-    if(placed[ii]!==undefined) return;
-    pool+='<div class="ord-chip" style="cursor:default;">'+it
-      +'<div style="display:flex;gap:0.4rem;margin-top:0.5rem;">'
-      + item.groups.map((g,ci)=>'<button class="btn-small" data-place="'+ii+'-'+ci+'">'+g+'</button>').join("")
-      +'</div></div>';
-  });
-  const done=Object.keys(placed).length===item.items.length;
-  card.innerHTML='<div class="stage-tag"><span class="chip '+tag.cls+'">'+tag.label+'</span></div>'
-    +'<div class="q-text">'+item.q+'</div>'
-    +'<div class="sort-prompt">Put each one in a column. Tap a card in a column to take it back.</div>'
-    +'<div class="sort-cols">'+cols+'</div>'
-    +(pool?'<div class="ord-pool">'+pool+'</div>':"")
-    +'<div class="ord-actions"><button class="btn-small" id="sort-check" '+((!done||revealed)?"disabled":"")+'>Check</button></div>'
-    +(revealed?'<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+item.explanation+'</div></div>':"");
-  if(!revealed){
-    card.querySelectorAll("[data-place]").forEach(b=>b.addEventListener("click",()=>{
-      const [ii,ci]=b.dataset.place.split("-").map(Number);
-      state.placed[gi]=Object.assign({},state.placed[gi]||{},{[ii]:ci}); render();
-    }));
-    card.querySelectorAll("[data-unplace]").forEach(b=>b.addEventListener("click",()=>{
-      const o=Object.assign({},state.placed[gi]||{}); delete o[parseInt(b.dataset.unplace)];
-      state.placed[gi]=o; render();
-    }));
-    const ch=document.getElementById("sort-check");
-    if(ch) ch.addEventListener("click",()=>{
-      const p=state.placed[gi]||{};
-      const right=item.items.every((_,ii)=>p[ii]===item.answers[ii]);
-      state.answers[gi]= right ? item.correct : -1;
-      state.revealed[gi]=true; render();
-    });
-  }
-}
-
-function showAdded(text){
-  const m=document.getElementById("added-modal");
-  document.getElementById("added-text").textContent=text;
-  m.classList.remove("hidden");
-}
-function bindMemory(){
-  card.querySelectorAll(".memory").forEach(box=>{
-    const label=box.querySelector(".memory-label");
-    if(!label || label.classList.contains("memory-toggle")) return;
-    const body=Array.prototype.slice.call(box.children).filter(el=>el!==label);
-    body.forEach(el=>{ el.style.display="none"; });
-    label.classList.add("memory-toggle");
-    label.insertAdjacentHTML("beforeend",'<span class="mplus">+</span>');
-    label.addEventListener("click",()=>{
-      const opening = body.length ? body[0].style.display==="none" : false;
-      body.forEach(el=>{ el.style.display = opening ? "" : "none"; });
-      box.classList.toggle("open", opening);
-      label.querySelector(".mplus").textContent = opening ? "\u2212" : "+";
-    });
-  });
-}
-function bindTerms(){
-  card.querySelectorAll("[data-term]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const i=btn.dataset.term;
-      const def=card.querySelector(`[data-termdef="${i}"]`);
-      const open=def.classList.toggle("open");
-      btn.classList.toggle("open",open);
-      btn.querySelector(".plus").textContent = open ? "\u2212" : "+";
-    });
-  });
-}
-function renderStatic(item){ card.innerHTML=item.html+termsBlock(item); bindToggles(); bindTerms(); bindMemory(); bindCarousels(); }
-function renderSource(item){
-  let html=item.html;
-  if(item.source){
-    const s=item.source;
-    const ev = s.evidence ? `<span class="evtag ${s.evidence.cls}">${s.evidence.label}</span>` : "";
-    const cl = s.clause ? `<span class="clause">${s.clause}</span>` : "";
-    html+=`<div class="source">${cl}<div class="source-attr">${s.attr}</div>
-      <div class="source-body">${s.body}</div>${ev}
-      <div><button class="toggle-btn" data-toggle>What this actually means</button></div>
-      <div class="toggle-body" data-toggle-body>${s.toggle}</div></div>`;
-  }
-  card.innerHTML=html+termsBlock(item);
-  bindToggles();
-  bindTerms();
-  bindMemory();
-  bindCarousels();
-}
-function bindToggles(){
-  card.querySelectorAll("[data-toggle]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const body=btn.closest(".source").querySelector("[data-toggle-body]");
-      body.classList.toggle("open");
-      btn.textContent=body.classList.contains("open")?"Hide":"What this actually means";
-    });
-  });
-}
-function renderQuestion(item){
-  const gi=state.idx;
-  if(item.mode==="order"){ renderOrder(item, gi); return; }
-  if(item.mode==="sort"){ renderSort(item, gi); return; }
-  if(!state.order[gi]){
-    const arr=item.options.map((_,i)=>i);
-    for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
-    state.order[gi]=arr;
-  }
-  const order=state.order[gi];
-  const revealed=state.revealed[gi];
-  const selected=state.answers[gi];
-  const tag = item.level ? DIFF[item.level] : KIND[item.kind];
-  // {optN} resolves to the letter that option N carries on this learner's screen.
-  // Authors never hard-code a letter and never refer to an option by position.
-  const letterFor={};
-  order.forEach((orig,pos)=>{ letterFor[orig]=String.fromCharCode(65+pos); });
-  const resolve=(s)=>String(s).replace(/\{opt(\d+)\}/g,(m,n)=>letterFor[n]!==undefined?letterFor[n]:m);
-  let optsHtml="";
-  order.forEach((orig,pos)=>{
-    let cls="option"; let mark="";
-    if(revealed){
-      if(orig===item.correct){cls+=" correct"; mark='<span class="opt-mark">&#10003;</span>';}
-      else if(orig===selected){cls+=" wrong"; mark='<span class="opt-mark">&#10007;</span>';}
-      else cls+=" dimmed";
-    } else if(orig===selected) cls+=" selected";
-    optsHtml+=`<button class="${cls}" data-opt="${orig}" ${revealed?"disabled":""}>
-      <span class="opt-letter">${String.fromCharCode(65+pos)}</span>
-      <span class="opt-text">${resolve(item.options[orig])}</span>${mark}</button>`;
-  });
-  const explLabel = item.level ? "Why" : "What that shows";
-  let panel="";
-  if(revealed && item.build && !state.added[gi]){
-    state.added[gi]=true;
-    setTimeout(()=>showAdded(item.part), 350);
-  }
-  card.innerHTML=`<div class="stage-tag"><span class="chip ${tag.cls}">${tag.label}</span></div>
-    <div class="q-text">${resolve(item.q)}</div><div class="options">${optsHtml}</div>
-    ${revealed?`<div class="explanation"><div class="expl-label">${explLabel}</div><div class="expl-text">${resolve(item.explanation)}</div></div>`:""}
-    ${panel}`;
-  if(!revealed){
-    card.querySelectorAll("[data-opt]").forEach(b=>{
-      b.addEventListener("click",()=>{ state.answers[gi]=parseInt(b.dataset.opt); state.revealed[gi]=true; render(); });
-    });
-  }
-}
-function showResults(){
-  flowScreen.classList.add("hidden"); topBar.classList.add("hidden"); resultsScreen.classList.remove("hidden");
-  let correct=0;
-  assessedIds.forEach(i=>{ if(state.answers[i]===FLOW[i].correct) correct++; });
-  const pct=totalQ?Math.round((correct/totalQ)*100):0;
-  let band="-",desc="";
-  for(const b of BANDS){ if(pct>=b.min){ band=b.band; desc=b.desc; break; } }
-  document.getElementById("r-correct").textContent=correct;
-  document.getElementById("r-total").textContent=totalQ;
-  document.getElementById("r-pct").textContent=pct;
-  document.getElementById("r-band").textContent=band;
-  document.getElementById("r-desc").textContent=desc;
-  const bd=document.getElementById("r-breakdown"); bd.innerHTML="";
-  LEVELS.forEach(level=>{
-    const ids=assessedIds.filter(i=>FLOW[i].level===level);
-    const got=ids.filter(i=>state.answers[i]===FLOW[i].correct).length;
-    const p=ids.length?Math.round(got/ids.length*100):0;
-    bd.innerHTML+=`<div class="bd-row"><div class="bd-name">${level}</div>
-      <div class="bd-bar"><div class="bd-fill" style="width:${p}%"></div></div>
-      <div class="bd-score">${got}/${ids.length}</div></div>`;
-  });
-  window.scrollTo({top:0,behavior:"smooth"});
-  const dm=document.getElementById("done-modal");
-  document.getElementById("finish-btn").addEventListener("click",()=>dm.classList.remove("hidden"));
-  document.getElementById("done-close").addEventListener("click",()=>dm.classList.add("hidden"));
-  dm.addEventListener("click",(e)=>{ if(e.target===dm) dm.classList.add("hidden"); });
-}
-
-
+render();
 (function(){
   var b=document.getElementById("mode-toggle"), lab=document.getElementById("mode-label"), ic=document.getElementById("mode-icon");
   if(!b) return;
