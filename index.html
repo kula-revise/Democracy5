@@ -374,27 +374,27 @@ var STEPS=[
     intro:'The statement says the political will of the leaders brought democracy to South Africa. The command word is to what extent, so you must weigh it and land on a judgement, not a yes or no. Pick the sentence that argues.',
     correct:0,
     opts:[
-      "The leaders\u2019 will mattered a great deal, but on its own it was never enough: what produced democracy was that leaders kept choosing to return to the table after every breakdown and every killing.",
-      "There were many negotiations in South Africa between 1990 and 1994, and a lot of important people were involved in them.",
-      "Democracy came only because ordinary people forced it, and the leaders at the table made no real difference."
+      "The leaders\u2019 will mattered a great deal, but on its own it was never enough to produce democracy.",
+      "There were many negotiations in South Africa between 1990 and 1994, and a lot of important people took part.",
+      "Democracy came only because ordinary people forced it, and the leaders at the table made no difference."
     ],
-    expl:"<b>The first sentence weighs the claim and holds a line.</b> It agrees strongly but names the limit, which is exactly what to what extent wants from you. The second sentence only says talks happened: a marker sees narrative, not a case, and it caps you at middle marks. The third sentence is contradicted by your own evidence, since the leaders returning after each attack works against it.",
-    save:function(s){frame.arg=s.opts[0];}},
+    expl:"<b>Option {opt0} weighs the claim and holds a line.</b> It agrees strongly and names the limit, which is exactly what to what extent asks of you. Option {opt1} only says talks happened. A marker reading that sees narrative rather than a case, and it caps you at middle marks. Option {opt2} is contradicted by your own evidence, because the leaders returned to the table after each attack.",
+    save:function(s){frame.arg=s.opts[s.correct];}},
 
   {type:'pick', tag:'Body 1 \u00b7 the talks begin with choices', prog:'Body 1 of 3 \u00b7 claim',
     h2:'Body paragraph 1: the topic sentence',
     intro:'Your first point is that the settlement began with deliberate choices, and that both sides gave up things nobody could have forced from them. Pick the topic sentence that takes a position.',
     correct:0,
     opts:[
-      "The road to democracy began with decisions, and both sides then surrendered what could not have been taken from them.",
-      "A number of things happened in 1990 involving the government and the ANC.",
-      "Nothing really changed until the first election was actually held in 1994."
+      "The road to democracy began with decisions, and both sides gave up what nobody could take.",
+      "A number of different things happened during 1990 involving the government and the ANC.",
+      "Nothing much really changed in the end until the very first election was held in 1994."
     ],
-    expl:"<b>The first sentence takes a side you can defend.</b> The second sentence just says things happened, without arguing they were choices, so a marker reads it as narrative. The third sentence is contradicted by your own evidence: the unbannings and the Groote Schuur talks in 1990 changed the situation years before the vote.",
-    save:function(s){frame.b1ts=s.opts[0];}},
+    expl:"<b>Option {opt0} takes a side you can defend.</b> It calls the moves decisions, so the paragraph has a claim to prove. Option {opt1} only says things happened and never argues they were choices. A marker reads that as narrative. Option {opt2} is contradicted by your own evidence. The unbannings and the Groote Schuur talks changed the situation years before the vote.",
+    save:function(s){frame.b1ts=s.opts[s.correct];}},
   {type:'evidence', tag:'Body 1 \u00b7 the talks begin with choices', prog:'Body 1 of 3 \u00b7 evidence',
     h2:'Now choose the evidence',
-    ts:"The road to democracy began with decisions, and both sides then surrendered what could not have been taken from them.",
+    ts:"The road to democracy began with decisions, and both sides gave up what nobody could take.",
     intro:'Tap Use it for the facts that back this point about deliberate choices. Leave out the real facts that belong to a later paragraph.',
     items:[
       {t:"On 2 February 1990 De Klerk unbanned the ANC, the PAC and the SACP, and Mandela was released on 11 February 1990", use:true},
@@ -413,15 +413,15 @@ var STEPS=[
     intro:'Your second point is that the formal negotiations showed real commitment, and that leaders took risks to keep them going. Pick the topic sentence that takes a position.',
     correct:0,
     opts:[
-      "The formal talks showed how far the leaders were willing to go, and what they were willing to risk.",
-      "CODESA was a set of meetings that took place over a period of time.",
-      "The formal talks achieved nothing, because the violence undid all of them."
+      "The formal talks showed how far the leaders would go and what they would risk.",
+      "CODESA was a set of meetings that took place over a long period of time.",
+      "The formal talks achieved nothing at all, because the violence undid all of them."
     ],
-    expl:"<b>The first sentence takes a side:</b> it says the talks measured the leaders\u2019 will. The second sentence only names an event, so a marker sees no claim to reward. The third sentence overstates the case and abandons your line, since the talks did produce the Declaration of Intent and the referendum result.",
-    save:function(s){frame.b2ts=s.opts[0];}},
+    expl:"<b>Option {opt0} takes a side.</b> It says the talks measured the leaders\u2019 will, which is the point this paragraph exists to make. Option {opt1} only names an event, so a marker sees no claim to reward. Option {opt2} overstates and abandons your line, because the talks did produce the Declaration of Intent and the referendum result.",
+    save:function(s){frame.b2ts=s.opts[s.correct];}},
   {type:'evidence', tag:'Body 2 \u00b7 the formal talks show the will', prog:'Body 2 of 3 \u00b7 evidence',
     h2:'Now choose the evidence',
-    ts:"The formal talks showed how far the leaders were willing to go, and what they were willing to risk.",
+    ts:"The formal talks showed how far the leaders would go and what they would risk.",
     intro:'Same job again: tap Use it for the facts that prove this point about the formal talks. Leave out the ones that belong elsewhere.',
     items:[
       {t:"CODESA 1 opened on 20 December 1991 with nineteen delegations", use:true},
@@ -440,15 +440,15 @@ var STEPS=[
     intro:'A to what extent answer has to weigh the strongest challenge before it lands. The hardest challenge here is the violence. Pick the topic sentence that states it fairly, then turns it.',
     correct:0,
     opts:[
-      "Against all this stands the violence, which nearly destroyed the talks: what settles the question is that the leaders returned after every attack.",
-      "There was also some violence during this period that caused problems.",
-      "The violence proves the leaders\u2019 will counted for nothing in the end."
+      "Against all this stands the violence, which nearly destroyed the talks and did not stop them.",
+      "There was also some violence during this period, and it caused quite a lot of problems.",
+      "The violence proves that the leaders\u2019 will counted for nothing at all in the end."
     ],
-    expl:"<b>The first sentence states the challenge fairly and then answers it,</b> which is what a counter-argument must do to earn you top marks. The second sentence is too weak to be a real challenge. The third sentence concedes the whole case, so your argument collapses.",
-    save:function(s){frame.c1ts=s.opts[0];}},
+    expl:"<b>Option {opt0} states the challenge fairly and then answers it.</b> That is what a counter-argument has to do to reach the top band. Option {opt1} is too vague to be a real challenge, so your verdict has nothing to push against. Option {opt2} concedes the whole case, and a marker reading it finds the argument you built has been abandoned.",
+    save:function(s){frame.c1ts=s.opts[s.correct];}},
   {type:'evidence', tag:'Body 3 \u00b7 counter-argument', prog:'Body 3 of 3 \u00b7 evidence',
     h2:'The evidence for the other side, and the answer to it',
-    ts:"Against all this stands the violence, which nearly destroyed the talks: what settles the question is that the leaders returned after every attack.",
+    ts:"Against all this stands the violence, which nearly destroyed the talks and did not stop them.",
     intro:'Here you show the violence was real, then show what followed each attack. Tap Use it for both halves. Leave out the facts that belong to the earlier paragraphs.',
     items:[
       {t:"The Boipatong massacre in June 1992 brought CODESA down, and unarmed marchers were shot at Bisho that September", use:true},
@@ -467,12 +467,12 @@ var STEPS=[
     intro:'A conclusion weighs both sides and still decides. Pick the verdict that does both. Avoid the absolute one and the one that will not commit.',
     correct:0,
     opts:[
-      "So the will of the leaders explains the settlement to a great extent, though not completely. They were partly driven by events, and Inkatha joined barely a week before the vote. But the choice to return to the table after each attack was theirs, and it produced an election the ANC won with 62,7 per cent and a Government of National Unity that all three main parties joined.",
-      "The leaders\u2019 will was the only thing that mattered, and the violence and the pressure from below made no difference at all.",
-      "There were many causes at work, so it is impossible to say how much the leaders\u2019 will really mattered."
+      "So the leaders\u2019 will explains the settlement to a great extent, though it does not explain everything.",
+      "The leaders\u2019 will was the only thing that mattered, and pressure from below made no difference at all.",
+      "There were many causes at work, so nobody can say how much the leaders\u2019 will really mattered."
     ],
-    expl:"<b>The first verdict concedes and still decides.</b> It admits what pushed the leaders, then holds the line that the choice to return was theirs, and it closes on the election result you can point to. The second verdict ignores the other side; the third verdict refuses to judge, which wastes the marks your conclusion should earn you.",
-    save:function(s){frame.verdict=s.opts[0];}},
+    expl:"<b>Option {opt0} concedes and still decides.</b> It admits what pushed the leaders and holds the line that the choice to return was theirs. Option {opt1} ignores the other side, and every body paragraph you just built contradicts it. Option {opt2} refuses to judge. A marker reading a conclusion that will not decide gives you nothing for it.",
+    save:function(s){frame.verdict=s.opts[s.correct];}},
 
   {type:'frame'}
 ];
@@ -499,15 +499,32 @@ function renderCover(){
   document.getElementById('begin-btn').onclick=next;
 }
 
+function shuffleOrder(s){
+  if(!s._order){
+    var o=s.opts.map(function(_,i){return i;});
+    for(var i=o.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=o[i]; o[i]=o[j]; o[j]=t; }
+    s._order=o;
+  }
+  return s._order;
+}
+function resolveOpts(text,s){
+  if(!s||!s._order) return text;
+  return String(text).replace(/\{opt(\d+)\}/g,function(m,d){
+    var disp=s._order.indexOf(+d);
+    return disp<0?m:String.fromCharCode(65+disp);
+  });
+}
 function renderPick(s){
   var chosen=null;
   function draw(){
-    var opts=s.opts.map(function(o,i){
+    var order=shuffleOrder(s);
+    var opts=order.map(function(orig,i){
+      var o=s.opts[orig];
       var cls='option', mark='';
-      if(chosen!==null){ cls+=' selected'; if(i===s.correct){cls+=' correct'; mark='<span class="opt-mark">&#10003;</span>';} else if(i===chosen){cls+=' wrong'; mark='<span class="opt-mark">&#10007;</span>';} else {cls+=' dimmed';} }
-      return '<button class="'+cls+'" data-i="'+i+'"'+(chosen!==null?' disabled':'')+'><span class="opt-letter">'+String.fromCharCode(65+i)+'</span><span class="opt-text">'+esc(o)+'</span>'+mark+'</button>';
+      if(chosen!==null){ cls+=' selected'; if(orig===s.correct){cls+=' correct'; mark='<span class="opt-mark">&#10003;</span>';} else if(orig===chosen){cls+=' wrong'; mark='<span class="opt-mark">&#10007;</span>';} else {cls+=' dimmed';} }
+      return '<button class="'+cls+'" data-i="'+orig+'"'+(chosen!==null?' disabled':'')+'><span class="opt-letter">'+String.fromCharCode(65+i)+'</span><span class="opt-text">'+esc(o)+'</span>'+mark+'</button>';
     }).join('');
-    var tail = chosen!==null ? '<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+s.expl+'</div></div><div class="cap-actions" style="margin-top:1.2rem"><button class="btn-primary" id="cont">Continue</button></div>' : '';
+    var tail = chosen!==null ? '<div class="explanation"><div class="expl-label">Why</div><div class="expl-text">'+resolveOpts(s.expl,s)+'</div></div><div class="cap-actions" style="margin-top:1.2rem"><button class="btn-primary" id="cont">Continue</button></div>' : '';
     stage.innerHTML=prog(s)+'<div class="card"><div class="stage-tag">'+s.tag+'</div><h2>'+esc(s.h2)+'</h2><p class="cap-intro">'+s.intro+'</p><div class="options">'+opts+'</div>'+tail+'</div>';
     if(chosen===null){ [].forEach.call(document.querySelectorAll('.option'),function(b){ b.onclick=function(){ chosen=+b.getAttribute('data-i'); draw(); }; }); }
     else { document.getElementById('cont').onclick=function(){ s.save(s); next(); }; }
